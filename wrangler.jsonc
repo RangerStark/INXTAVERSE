@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "inxtaverse",
+  "main": "index.ts",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/ws"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "inxtaverse-db",
+      "database_id": "02d34da8-cdc8-4937-86e6-3539622d7835",
+      "migrations_dir": "."
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_HUB",
+        "class_name": "UserHub"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "UserHub"
+      ]
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "vars": {
+    "APP_NAME": "INXTAVERSE",
+    "DAILY_REQUEST_LIMIT": "90000",
+    "DAILY_WRITE_LIMIT": "90000",
+    "QUOTA_WARN_RATIO": "0.8"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
