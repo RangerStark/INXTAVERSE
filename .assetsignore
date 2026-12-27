@@ -1,0 +1,13 @@
+node_modules
+.git
+.github
+*.ts
+*.sql
+wrangler.jsonc
+package.json
+package-lock.json
+bun.lock
+bun.lockb
+tsconfig.json
+README.md
+.assetsignore
